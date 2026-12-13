@@ -14,7 +14,7 @@
 //!    that would otherwise produce an excessively sparse spectrum.
 //!    Per RFC 6716 §4.3.3 (lines 6431–6450):
 //!
-//!    > For each coded band, set thresh[band] to 24 times the number
+//!    > For each coded band, set `thresh[band]` to 24 times the number
 //!    > of MDCT bins in the band and divide by 16. If 8 times the
 //!    > number of channels is greater, use that instead. This sets the
 //!    > minimum allocation to one bit per channel or 48 128th bits per

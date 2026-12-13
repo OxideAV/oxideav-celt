@@ -13,7 +13,7 @@
 //! (`86a927223e73d2476646a1b933fcd3fffb6ecc8c`). RFC 6716 §6 makes the
 //! decoder side of that listing normative; §4.3.3 (lines 6111–6461)
 //! is the prose narrative of the same walk. This module supersedes the
-//! behavioral-chapter reconstruction in [`crate::realloc_walk`]: the
+//! behavioral-chapter reconstruction in `crate::realloc_walk`: the
 //! three constants that chapter's §10 left pinned only by
 //! bit-exactness — the fine/shape split arithmetic, the skip
 //! predicate, and the priority predicate — are all pinned by the

@@ -39,7 +39,7 @@
 //! post-trim `ec_tell_frac()` and carried in the returned
 //! [`FramePrefix`]; the Table-56 `skip` / `intensity` / `dual`
 //! **symbols** belong to the §4.3.3 reallocation walk
-//! ([`crate::realloc_walk`]), which reads them interleaved with its
+//! (`crate::realloc_walk`), which reads them interleaved with its
 //! skip decisions. The range decoder is therefore left positioned at
 //! the walk's first symbol, and the frame drivers
 //! ([`crate::frame_synthesis::decode_celt_frame`] and friends) run the
@@ -124,7 +124,7 @@ pub struct FramePrefix {
     /// The §4.3.3 band-allocation scalar fields. Only `alloc_trim` is
     /// a prefix symbol (Table 56); the `skip` / `intensity_band_offset`
     /// / `dual_stereo` fields are **reallocation-walk outputs**
-    /// ([`crate::realloc_walk`]) and sit at their §4.3.3 defaults here —
+    /// (`crate::realloc_walk`) and sit at their §4.3.3 defaults here —
     /// the frame drivers overwrite them from the walk.
     pub allocation: BandAllocation,
     /// First coded band (0 for pure CELT, 17 for Hybrid mode).

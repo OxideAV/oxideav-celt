@@ -539,7 +539,7 @@ fn loss_distortion(
 ///    saved encoder;
 /// 3. `max_decay = min(16, nb_available_bytes/8)` bounds the per-band
 ///    energy drop, and the `delayed_intra` state accumulates the
-///    [`loss_distortion`] statistic (decayed by `pred_coef^2` on
+///    `loss_distortion` statistic (decayed by `pred_coef^2` on
 ///    inter frames) so a non-two-pass caller can force intra after
 ///    heavy envelope motion.
 ///

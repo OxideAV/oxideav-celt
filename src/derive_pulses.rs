@@ -23,7 +23,7 @@
 //!
 //! The bits-to-pulses search here runs on the **bit-exact
 //! `cache_index50` / `cache_bits50` cost curves**
-//! ([`bits_to_pulses_band_loop_cached`]) under the corrected LM-major
+//! (`bits_to_pulses_band_loop_cached`) under the corrected LM-major
 //! index mapping (`docs/audio/opus/pulse-cache-format-trace.md`,
 //! corrected per issue #184) with the trace §2.3 `qbits[K] + 1`
 //! retrieval convention. This replaces the r389 §4.1.5 worst-case
@@ -52,7 +52,7 @@
 //! and returns the per-band pulse counts. [`derive_band_allocation`]
 //! additionally splits each band's fine-energy bits off the combined
 //! allocation first (the in-crate deterministic fine/shape split —
-//! see [`split_fine_from_band`]) and applies the §4.3.3 hard-minimum
+//! see `split_fine_from_band`) and applies the §4.3.3 hard-minimum
 //! skip floor. Each pulse count
 //! is clamped to the largest `K` whose PVQ codebook `V(N, K)` is still
 //! representable in the documented single-block decode (a `K` that
@@ -62,7 +62,7 @@
 //! [`decode_celt_frame_auto`] chains the whole thing: it decodes the
 //! prefix, derives the pulse counts **and** fine-energy bits
 //! ([`derive_band_allocation`]'s in-crate fine/shape split), and runs
-//! the documented mono synthesis ([`decode_celt_frame`]) — a
+//! the documented mono synthesis (`decode_celt_frame`) — a
 //! caller-input-free end-to-end mono decode of the documented seam.
 //!
 //! ## Why this is not the full decode
@@ -148,7 +148,7 @@ const PER_SYMBOL_PROVISION_8TH: i64 = 1;
 ///
 /// The range coder inside `io` must sit immediately after the Table-56
 /// `alloc. trim` symbol — exactly where
-/// [`decode_frame_prefix`] / [`encode_frame_prefix`] leave it — and is
+/// `decode_frame_prefix` / [`encode_frame_prefix`] leave it — and is
 /// advanced through the walk's `skip` / `intensity` / `dual` symbols.
 ///
 /// `channels` is 1 (mono) or 2 (stereo) and must match the `stereo`
@@ -278,12 +278,12 @@ pub fn pulses_from_walk(
 /// accumulator threaded across the coded-band window), and returns one
 /// pulse count per coded band in `prefix.start..prefix.end` order. Each
 /// count is clamped so its PVQ codebook size is representable in the
-/// documented single-block decode (see [`clamp_k_to_decodable`]).
+/// documented single-block decode (see `clamp_k_to_decodable`).
 ///
 /// ## Parameters
 ///
 /// * `prefix` — a decoded [`FramePrefix`] (from
-///   [`decode_frame_prefix`]). Its `start` / `end` window, decoded
+///   `decode_frame_prefix`). Its `start` / `end` window, decoded
 ///   boosts, and trim drive the search.
 /// * `lm` — the frame-size shift `log2(frame_size / 120)` ∈ `{0,1,2,3}`.
 /// * `channels` — `1` (mono) or `2` (stereo); selects the static-alloc
@@ -316,7 +316,7 @@ pub struct DerivedAllocation {
     pub band_k: Vec<u32>,
     /// Per-band §4.3.2.2 fine-energy bit counts `B_i` on the absolute
     /// 21-band axis (zero outside the coded window and on skipped
-    /// bands) — the shape [`decode_celt_frame`] and the frame encoders
+    /// bands) — the shape `decode_celt_frame` and the frame encoders
     /// consume directly.
     pub fine_bits: [u32; NUM_BANDS],
 }
@@ -346,7 +346,7 @@ fn split_fine_from_band(bits_8th: u32, n: u32, channels: u32) -> (u32, u32) {
 
 /// Derive the per-band pulse counts **and** fine-energy bits from a
 /// decoded [`FramePrefix`] — [`derive_band_pulses`] plus the in-crate
-/// fine/shape split ([`split_fine_from_band`]).
+/// fine/shape split (`split_fine_from_band`).
 ///
 /// The fine bits are split off each band's combined §4.3.3 allocation
 /// first (their raw-bit cost is exact), the §4.3.3 hard-minimum skip
@@ -466,7 +466,7 @@ pub fn derive_band_pulses_dual(prefix: &FramePrefix, lm: u32) -> Option<Vec<u32>
 
 /// Derive the shared per-band pulse counts **and** fine-energy bits
 /// for a dual-stereo frame — [`derive_band_pulses_dual`] plus the
-/// in-crate fine/shape split ([`split_fine_from_band`], with
+/// in-crate fine/shape split (`split_fine_from_band`, with
 /// `channels = 2`: the dual wire writes each band's fine field once
 /// per channel, so a band's fine reservation costs `16 * B_i`
 /// eighth-bits of the combined allocation).
@@ -540,7 +540,7 @@ pub fn derive_band_allocation_dual(prefix: &FramePrefix, lm: u32) -> Option<Deri
 /// §4.3.4.1 allocation arithmetic rather than taking them as a caller
 /// input.
 ///
-/// This is [`decode_celt_frame`] with the `band_k` and `fine_bits`
+/// This is `decode_celt_frame` with the `band_k` and `fine_bits`
 /// inputs supplied internally: it decodes the prefix, runs
 /// [`derive_band_allocation`] over it (pulse counts plus the in-crate
 /// fine/shape split), and feeds the result back into the documented
@@ -552,7 +552,7 @@ pub fn derive_band_allocation_dual(prefix: &FramePrefix, lm: u32) -> Option<Deri
 /// ## Parameters
 ///
 /// * `state` — the streaming decoder state (mutated in place exactly as
-///   [`decode_celt_frame`] mutates it).
+///   `decode_celt_frame` mutates it).
 /// * `frame_bytes` — the CELT range-coded payload for this frame.
 /// * `start` / `end` — the coded-band window, `start <= end <= 21`.
 ///
@@ -565,7 +565,7 @@ pub fn derive_band_allocation_dual(prefix: &FramePrefix, lm: u32) -> Option<Deri
 /// * [`Error::NotImplemented`] when a band's codebook saturates (the
 ///   §4.3.4.4 split gap) or a decoded `tf_change` requests a TF
 ///   transform the band geometry cannot carry, exactly as
-///   [`decode_celt_frame`] surfaces them. Transient frames decode
+///   `decode_celt_frame` surfaces them. Transient frames decode
 ///   through the §4.3.1 short-block path (r406).
 pub fn decode_celt_frame_auto(
     state: &mut CeltDecodeState,

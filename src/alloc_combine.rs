@@ -239,7 +239,7 @@ pub struct CombinedAllocSearch {
 /// ```
 ///
 /// i.e. the entry "nearest but not exceeding the available space,
-/// subject to the tilt, boosts, [and] band maximums" before the linear
+/// subject to the tilt, boosts, \[and\] band maximums" before the linear
 /// interpolation — exactly the words RFC 6716 §4.3.3 uses for the
 /// allocation search. The boosts and trim offsets do not depend on the
 /// column, and `clamp(static + const, 0, cap)` is non-decreasing in

@@ -350,7 +350,7 @@ pub fn decode_tf_select(
 ///   header prefix.
 /// * `lm` is `log2(frame_size_samples / 120)` in `0..=3`.
 ///
-/// On `start >= end` returns [`TfParameters::zeros(0)`] and does
+/// On `start >= end` returns `TfParameters::zeros(0)` and does
 /// not touch the range decoder.
 pub fn decode_tf_parameters(
     dec: &mut RangeDecoder<'_>,

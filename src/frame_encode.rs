@@ -10,20 +10,20 @@
 //! ([`encode_tf_parameters`]), the §4.3.4.3 spread
 //! ([`encode_spread`]), the §4.3.3 dynalloc band boosts
 //! ([`encode_band_boosts`]), and the §4.3.3 band-allocation scalar
-//! fields ([`encode_band_allocation`]). What was missing was the
+//! fields (`encode_band_allocation`). What was missing was the
 //! **integration spine**: the single driver that writes them in the
 //! exact bitstream order Table 56 prescribes, threading the running
 //! reservation/boost budget between the steps so every gate
 //! (`trim_gated`, the stereo reservations, the band-boost
 //! `total_bits`) is evaluated against the correct intermediate budget
-//! — the same threading [`decode_frame_prefix`] performs on the read
+//! — the same threading `decode_frame_prefix` performs on the read
 //! side.
 //!
 //! [`encode_frame_prefix`] is that driver. Because the encoder's
 //! [`RangeEncoder::tell_frac`] reports the same value the decoder's
 //! `tell_frac` reports after the same symbols (RFC 6716 §5.1.6 /
 //! §4.1.6), each budget read lands on the identical number on both
-//! sides, and a [`decode_frame_prefix`] pass over the finished frame
+//! sides, and a `decode_frame_prefix` pass over the finished frame
 //! reconstructs the identical [`FramePrefix`] — the §4.3.3
 //! encoder/decoder lockstep requirement ("identical coding decisions
 //! must be made in the encoder and decoder").

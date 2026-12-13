@@ -24,7 +24,7 @@
 //!
 //! The low-overlap window is created by zero-padding the basic window
 //! and inserting ones in the middle, such that the resulting window
-//! still satisfies power complementarity (§4.3.7 cites [PRINCEN86]).
+//! still satisfies power complementarity (§4.3.7 cites \[PRINCEN86\]).
 //! With frame size `N` (the MDCT hop) and overlap `L`, the `2*N`-sample
 //! synthesis window is
 //!
@@ -55,7 +55,7 @@
 //! the windowed overlap-add round trip (analysis window → MDCT →
 //! IMDCT → synthesis window → overlap-add at hop `N`) reconstructs
 //! the input exactly in the steady state — the time-domain aliasing
-//! cancels between adjacent frames per [PRINCEN86] given the power
+//! cancels between adjacent frames per \[PRINCEN86\] given the power
 //! complementarity above. Both directions run their accumulators in
 //! `f64` and are direct-form `O(N^2)` (correctness-first; a fast
 //! factorization can replace the inner loop without touching the API).
@@ -446,7 +446,7 @@ impl MdctSynthesis {
 /// previous call's `N` samples followed by the new ones — the sliding
 /// hop-`N` block layout the synthesis side overlap-adds at), applies
 /// the analysis window (the same power-complementary §4.3.7 window the
-/// synthesis side uses, per [PRINCEN86] weighted overlap-add), and
+/// synthesis side uses, per \[PRINCEN86\] weighted overlap-add), and
 /// runs the forward MDCT ([`mdct_naive_f32`]), emitting `N` spectral
 /// bins. The first call folds against a zero history (stream-open
 /// condition, the mirror of [`MdctSynthesis`]'s zero tail).
@@ -460,7 +460,7 @@ impl MdctSynthesis {
 /// frames `t-1` and `t`, and synthesis call `t` finishes exactly that
 /// block's first half — input frame `t-1`. §4.3.7 specifies only the
 /// decoder side; the one-frame-history buffering is the alignment
-/// under which the streaming pair realizes the [PRINCEN86]
+/// under which the streaming pair realizes the \[PRINCEN86\]
 /// time-domain aliasing cancellation with no extra buffering on
 /// either side (pinned by the round-trip tests).
 #[derive(Debug, Clone)]
