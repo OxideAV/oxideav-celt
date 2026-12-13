@@ -4,11 +4,15 @@ All notable changes to `oxideav-celt` are recorded here.
 
 ## [Unreleased]
 
-## [0.2.0](https://github.com/OxideAV/oxideav-celt/compare/v0.1.16...v0.2.0) - 2026-12-13
+## [0.3.0](https://github.com/OxideAV/oxideav-celt/compare/v0.1.16...v0.3.0) - 2026-12-13
 
-### Other
+The December 0.2.0 release could not be published because crates.io already
+reserved that version for a yanked build. This release carries the same
+documentation fixes under a new version.
 
-- Repair rustdoc links and mark literal notation as code
+### Fixed
+
+- Repair rustdoc links and mark literal notation as code.
 
 ## [0.1.16](https://github.com/OxideAV/oxideav-celt/compare/v0.1.15...v0.1.16) - 2026-11-21
 
