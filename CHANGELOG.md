@@ -4,6 +4,12 @@ All notable changes to `oxideav-celt` are recorded here.
 
 ## [Unreleased]
 
+## [0.3.1](https://github.com/OxideAV/oxideav-celt/compare/v0.3.0...v0.3.1) - 2026-12-27
+
+### Other
+
+- Require oxideav-core 0.3
+
 ## [0.3.0](https://github.com/OxideAV/oxideav-celt/compare/v0.1.16...v0.3.0) - 2026-12-13
 
 The December 0.2.0 release could not be published because crates.io already
